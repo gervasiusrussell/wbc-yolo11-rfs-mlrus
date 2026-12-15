@@ -59,7 +59,7 @@ Prasyarat: Python 3.10, Git, dan (disarankan) GPU NVIDIA dengan CUDA 11.8. Train
 
 ```bash
 # 1. Ambil kode
-git clone <URL-repositori>
+git clone https://github.com/gervasiusrussell/wbc-yolo11-rfs-mlrus.git
 cd wbc-yolo11-rfs-mlrus
 
 # 2. Buat lingkungan (pilih salah satu)
