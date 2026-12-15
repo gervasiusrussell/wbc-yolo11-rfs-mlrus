@@ -1,0 +1,27 @@
+# Versi dikunci sesuai lingkungan training (Python 3.10.19, Windows 11, CUDA 11.8).
+# Instalasi:  pip install -r requirements.txt
+#
+# Build PyTorch CUDA 11.8 berada di indeks khusus PyTorch. Untuk mesin tanpa GPU NVIDIA,
+# ganti dua baris torch/torchvision menjadi torch==2.7.1 dan torchvision==0.22.1
+# (hapus akhiran +cu118 dan baris --extra-index-url).
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+torch==2.7.1+cu118
+torchvision==0.22.1+cu118
+ultralytics==8.4.220
+
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.10.7
+seaborn==0.13.2
+opencv-python-headless==4.10.0.84
+pillow==12.3.0
+PyYAML==6.0.3
+python-dotenv==1.2.1
+
+# Notebook
+jupyterlab==4.5.0
+ipykernel==7.1.0
+nbformat==5.10.4

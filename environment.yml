@@ -1,0 +1,11 @@
+# Alternatif instalasi dengan conda:
+#   conda env create -f environment.yml
+#   conda activate wbc-yolo11
+name: wbc-yolo11
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements.txt

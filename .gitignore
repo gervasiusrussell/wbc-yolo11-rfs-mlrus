@@ -1,0 +1,34 @@
+# Lingkungan lokal
+.env
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Data (besar dan berlisensi; lihat data/README.md untuk cara mengunduh)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+*.cache
+
+# Hasil training lokal (arsip ringkas disimpan di experiments/runs/)
+runs/*
+!runs/.gitkeep
+
+# Bobot: hanya yang ada di models/ yang ikut repositori
+*.pt
+*.pth
+*.onnx
+!models/*.pt
+
+# Arsip
+*.zip
