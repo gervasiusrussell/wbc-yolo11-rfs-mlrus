@@ -3,7 +3,7 @@
 Dokumen ini mencatat alasan penulis memilih kedua parameter. Seluruh angka pada dokumen ini sudah dicocokkan dengan output notebook `02a_train_rfs_oversampling` dan `02b_train_mlrus_undersampling` (split train 4.538 citra).
 
 > **Catatan sebelum dikutip di naskah**
-> 1. Klaim bahwa Charte et al. (2015) menguji grid P ∈ {10%, 20%, 25%} (bagian 1, alasan 1) **belum diverifikasi ke paper**. Cek kembali sebelum dikutip.
+> 1. Grid P ∈ {10%, 20%, 25%} pada Charte et al. (2015) **sudah diverifikasi ke paper** (bagian 5.1). Perlu diperhatikan: di paper tersebut **ML-RUS 10% adalah konfigurasi undersampling terbaik**, dan 25% berperingkat paling rendah di antara ketiga nilai ML-RUS (Table 2). Paper ini tidak boleh dikutip sebagai rekomendasi untuk P = 25%.
 > 2. Bagian 1, alasan 4 memakai hasil test set sebagai pembenaran. Karena parameter dinyatakan dipilih tanpa menyentuh val/test, poin itu hanya boleh diposisikan sebagai konfirmasi setelah fakta, bukan dasar pemilihan.
 > 3. Nilai t yang dipakai melatih Exp C sudah diverifikasi dari `experiments/runs/expC_rfs_t0p25/` dan manifest `train_rfs_t0p25.txt`: **t = 0,25**.
 
@@ -15,13 +15,15 @@ Pemilihan P = 25% pada ML-RUS dan t = 0,25 pada RFS sama-sama diturunkan melalui
 
 Pada ML-RUS (Charte et al., 2015), kelas dengan IRLbl(y) > MeanIR dilindungi ke dalam *minority bag*, sedangkan penghapusan sebesar P% dari total data latih hanya diambil dari *pool* kandidat mayoritas. Pada split Train (MeanIR = 7,71), empat kelas minoritas (Monocyte, Unknown, Basophil, Eosinophil) mengunci 845 citra (18,6%), menyisakan 3.693 citra (81,4%) sebagai *pool* kandidat hapus.
 
+Implementasi di notebook `02b` mengikuti ide dasar tersebut (kelas minoritas dilindungi; kelas yang mencapai MeanIR dikeluarkan dari penghapusan), dengan penyesuaian penulis: kuota hapus per Film ID dan prioritas hapus citra *near-duplicate* (pHash).
+
 Empat alasan:
 
-1. **Berada pada rentang yang diuji literatur.** Charte et al. (2015) mengevaluasi ML-RUS pada beberapa nilai P dan menekankan risiko *information loss* bila persentase penghapusan diperbesar. P = 25% berada di batas atas rentang tersebut. *(Rincian grid perlu diverifikasi, lihat catatan di atas.)*
+1. **Termasuk nilai yang diuji literatur, sebagai batas atasnya.** Charte et al. (2015) menguji P ∈ {10%, 20%, 25%} (bagian 5.1). Penulis memilih nilai terbesar karena koreksi ketimpangan pada dataset ini terlalu kecil di P yang lebih rendah (alasan 2). Pilihan ini **bukan** mengikuti hasil paper: di sana ML-RUS 10% menjadi konfigurasi undersampling terbaik, dan peringkat ML-RUS memburuk pada 20% dan 25% di ketiga metrik (Table 2; Accuracy 2,14 → 3,02 → 3,47, makin kecil makin baik). Paper juga menyimpulkan *information loss* akibat ML-RUS membuatnya kalah dari oversampling (ML-ROS). Selain itu, eksperimen paper memakai data multilabel tabular/teks dan beberapa *classifier* klasik, bukan deteksi objek, sehingga tidak bisa dipindahkan langsung.
 2. **P lebih kecil (10–20%) terlalu lemah menggeser ketimpangan.** Pada P = 10% (453 citra dihapus), rasio Neutrophil:Eosinophil hanya bergerak dari 19,5:1 ke ±17,4:1; pada P = 20% (907 citra) masih ±15,2:1. Pada P = 25% (1.134 citra dihapus) rasio turun menjadi **13,8:1** (Neutrophil:Basophil dari 16,2:1 menjadi 11,5:1) dengan sisa 3.404 citra latih (75%).
 3. **P lebih besar (mis. P = 48% untuk menyamai rasio RFS) menyebabkan *information loss* berat.**
    - *Redundansi aktual sangat rendah.* Audit pHash (d ≤ 10) pada 4.538 citra Train hanya menemukan **53 salinan near-duplicate** (1,2%) di *pool* hapus. Pada P = 25%, seluruh 53 duplikat sudah terhapus lebih dulu, sehingga 1.081 citra sisanya yang dihapus adalah citra unik. Pada P = 48% (2.178 citra dihapus), lebih dari 2.100 citra unik hilang: hampir separuh data latih untuk YOLO11m (±20 juta parameter).
-   - *Hilangnya hard negatives dan konteks latar.* Citra mayoritas berisi sel darah merah, variasi pewarnaan Giemsa, dan kelas non-WBC (Artifact, Others) yang berfungsi sebagai *hard negatives*. Pada P = 25% stok Artifact (805 → 606) dan Others (802 → 555) masih terjaga di kisaran 70–75%. Pada P = 48% hampir separuhnya hilang.
+   - *Hilangnya hard negatives dan konteks latar.* Citra mayoritas berisi sel darah merah, variasi pewarnaan Giemsa, dan kelas non-WBC (Artifact, Others) yang berfungsi sebagai *hard negatives*. Pada P = 25% stok Artifact (805 → 606) dan Others (802 → 555) masih terjaga di kisaran 69–75%. Pada P = 48% hampir separuhnya hilang.
    - *Keutuhan antar-preparat.* Dengan kuota per Film ID, pada P = 25% seluruh 22 preparat Train mempertahankan **> 70%** citranya (preparat terkecil `95-9-1-3` menyisakan 20 dari 28 citra). Pemangkasan mendekati 50% menggerus preparat kecil terlalu tipis.
 4. **Konfirmasi setelah fakta (*post-hoc*, bukan dasar pemilihan).** Pada test set, ML-RUS P = 25% sudah menunjukkan gejala *information loss*: False Positive naik 50 → 62 dan Macro-F1 turun 0,9023 → 0,8805. Ini konsisten dengan dugaan bahwa menaikkan P lebih lanjut akan memperburuk detektor.
 
@@ -75,7 +77,7 @@ Penguji dapat bertanya mengapa t digeser jauh dari angka paper (0,001 → 0,25) 
 | Dimensi | P pada ML-RUS | t pada RFS |
 |:---|:---|:---|
 | Skala parameter | Tidak bergantung pada jumlah kelas (0–100% data latih yang dihapus) | Bergantung pada jumlah kelas; harus diskalakan ulang mengikuti f_c dataset |
-| Efek nilai acuan paper | P = 25% sudah aktif: 1.134 citra dihapus, rasio 19,5:1 → 13,8:1 | t = 0,001 tidak berefek (r_c = 1,00 untuk semua kelas) |
+| Efek nilai pada dataset ini | P = 25% sudah aktif: 1.134 citra dihapus, rasio 19,5:1 → 13,8:1 | t = 0,001 tidak berefek (r_c = 1,00 untuk semua kelas) |
 | Biaya menaikkan parameter | Membuang informasi visual unik secara permanen (duplikat hanya 53 citra) dan memangkas *hard negatives* | Tidak membuang citra asli; konteks RBC dan 22 Film ID tetap utuh |
 | Prinsip kesetaraan | Diuji pada zona operasional terkuat yang masih menjaga variasi preparat (> 70% per film) dan *hard negatives* | Diuji pada zona operasional terkuat di dalam jurang frekuensi alami tanpa menggandakan kelas mayoritas |
 
