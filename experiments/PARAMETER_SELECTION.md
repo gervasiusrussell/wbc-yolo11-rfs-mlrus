@@ -83,4 +83,4 @@ Penguji dapat bertanya mengapa t digeser jauh dari angka paper (0,001 → 0,25) 
 
 Dengan demikian perbandingan ML-RUS (P = 25%) dan RFS (t = 0,25) dimaksudkan sebagai perbandingan pada konfigurasi terkuat yang sahih bagi karakteristik Raabin-WBC (4.538 citra Train, 8 kelas, redundansi ±1,2%).
 
-> **Keterbatasan yang perlu dinyatakan di naskah.** Konfigurasi ini menghasilkan penurunan ketimpangan yang tidak setara: rasio Neutrophil:Eosinophil menjadi 7,6× pada RFS dan 13,8× pada ML-RUS. Sel *legacy* di notebook `02b` (sweep P) menunjukkan P = 48% diperlukan untuk menyamai rasio RFS pada t = 0,2. Perbedaan hasil antar-arm sebagian dapat berasal dari perbedaan intensitas penyeimbangan ini, bukan hanya dari jenis tekniknya.
+> **Keterbatasan yang perlu dinyatakan di naskah.** Konfigurasi ini menghasilkan penurunan ketimpangan yang tidak setara: rasio Neutrophil:Eosinophil menjadi 7,6× pada RFS dan 13,8× pada ML-RUS. Sel tambahan di notebook `02b` (sweep P) menunjukkan P = 48% diperlukan untuk menyamai rasio RFS pada t = 0,2. Perbedaan hasil antar-arm sebagian dapat berasal dari perbedaan intensitas penyeimbangan ini, bukan hanya dari jenis tekniknya.

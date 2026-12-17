@@ -44,7 +44,6 @@ Uji berpasangan (Wilcoxon + Holm-Bonferroni pada galat FP+FN per citra, dan pair
 │   ├── README.md
 │   └── splits/                 # train/val/test, manifest RFS dan ML-RUS
 ├── notebooks/                  # pipeline, urut sesuai penomoran
-│   └── legacy/                 # kode pipeline lama yang dibatalkan (bukti Lampiran B)
 ├── src/
 │   ├── wbc/                    # config path/seed, verifikasi split, ekspor log eksperimen
 │   └── app/                    # aplikasi demo Streamlit
@@ -125,7 +124,7 @@ Semua seed tercatat di `src/wbc/config.py` dan `experiments/EXPERIMENT_LOG.md`. 
 
 ## Log eksperimen (Lampiran B)
 
-[`experiments/EXPERIMENT_LOG.md`](experiments/EXPERIMENT_LOG.md) mencatat setiap run (model, hyperparameter, metrik, waktu training, seed), audit data, dan eksperimen yang dibatalkan beserta alasannya (percobaan awal pada dataset lama yang bocor, dan perbandingan YOLO11 vs YOLO26). Tabel mentahnya di `experiments/experiment_log.csv`; arsip tiap run (args, kurva, confusion matrix) di `experiments/runs/`. Untuk membangkitkan ulang:
+[`experiments/EXPERIMENT_LOG.md`](experiments/EXPERIMENT_LOG.md) mencatat setiap run (model, hyperparameter, metrik, waktu training, seed), audit data, dan uji signifikansi untuk ketiga eksperimen. Tabel mentahnya di `experiments/experiment_log.csv`; arsip tiap run (args, kurva, confusion matrix) di `experiments/runs/`. Untuk membangkitkan ulang:
 
 ```bash
 python src/wbc/export_experiment_log.py

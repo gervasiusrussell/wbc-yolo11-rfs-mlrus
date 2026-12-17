@@ -1,0 +1,4 @@
+selisih,delta_mean,ci_low,ci_high,signifikan
+ML-RUS - Baseline,-0.0214,-0.0478,0.0040,Tidak
+RFS - Baseline,0.0140,-0.0098,0.0378,Tidak
+RFS - ML-RUS,0.0354,0.0073,0.0645,Ya

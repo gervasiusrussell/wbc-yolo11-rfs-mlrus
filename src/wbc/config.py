@@ -33,7 +33,7 @@ def _path(env_name: str, default: Path) -> Path:
 # --- Folder data ---------------------------------------------------------
 # Data mentah Raabin-WBC: satu subfolder per arsip (berisi images/ dan jsons/).
 RAW_DIR = _path("WBC_RAW_DIR", REPO_ROOT / "data" / "raw")
-# Hasil antara yang dibuat notebook 00 (undersampling kasar pipeline lama).
+# Hasil antara yang dibuat notebook 00 (subset untuk gambar EDA).
 INTERIM_DIR = _path("WBC_INTERIM_DIR", REPO_ROOT / "data" / "interim")
 # Dataset YOLO final (images/, labels/, data.yaml) hasil notebook 01.
 DATASET_DIR = _path("WBC_DATASET_DIR", REPO_ROOT / "data" / "processed" / "wbc_yolov11")

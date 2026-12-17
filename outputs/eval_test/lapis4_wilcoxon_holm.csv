@@ -1,0 +1,4 @@
+perbandingan,mean_err_1,mean_err_2,n_berbeda,p_raw,p_holm,signifikan
+Baseline vs ML-RUS,0.0921,0.1103,32,0.2052,0.2357,Tidak
+Baseline vs RFS,0.0921,0.0755,25,0.1178,0.2357,Tidak
+ML-RUS vs RFS,0.1103,0.0755,36,0.0153,0.0459,Ya

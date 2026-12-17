@@ -104,6 +104,28 @@ def _fmt_time(seconds: float) -> str:
     return f"{h} j {rem // 60:02d} m"
 
 
+def _significance_section() -> list[str]:
+    """Uji signifikansi pada test set (hasil notebook 04 lapis 4)."""
+    w = pd.read_csv(EVAL_DIR / "lapis4_wilcoxon_holm.csv")
+    b = pd.read_csv(EVAL_DIR / "lapis4_bootstrap_macro_f1.csv")
+    md = ["## 3. Uji signifikansi (test set, n = 662 citra)\n",
+          "Wilcoxon signed-rank berpasangan pada galat per citra (FP + FN), dikoreksi Holm-Bonferroni (3 perbandingan), alpha = 0,05.\n",
+          "| Perbandingan | Rata-rata galat 1 | Rata-rata galat 2 | Citra yang berbeda | p mentah | p Holm | Signifikan |",
+          "|---|---|---|---|---|---|---|"]
+    for _, r in w.iterrows():
+        md.append(f"| {r['perbandingan']} | {r['mean_err_1']:.4f} | {r['mean_err_2']:.4f} | {int(r['n_berbeda'])} | "
+                  f"{r['p_raw']:.4f} | {r['p_holm']:.4f} | {r['signifikan']} |")
+    md += ["\nPaired bootstrap (1000 resampel, seed 42) untuk selisih Macro F1 5 WBC. Signifikan bila CI 95% tidak memuat 0.\n",
+           "| Selisih | Rata-rata | CI 95% | Signifikan |", "|---|---|---|---|"]
+    for _, r in b.iterrows():
+        md.append(f"| {r['selisih']} | {r['delta_mean']:+.4f} | [{r['ci_low']:+.4f}, {r['ci_high']:+.4f}] | {r['signifikan']} |")
+    md += ["\n**Kesimpulan:** baik ML-RUS maupun RFS **tidak berbeda signifikan dari baseline**. Satu-satunya perbedaan "
+           "signifikan adalah RFS lebih baik daripada ML-RUS.\n",
+           "Keterbatasan: satu seed training per skenario; citra dari preparat yang sama diperlakukan independen; "
+           "mAP tidak diuji; tidak signifikan berarti belum terbukti ada beda, bukan terbukti sama.\n"]
+    return md
+
+
 def build() -> None:
     meta = yaml.safe_load((EXP_DIR / "runs_metadata.yaml").read_text(encoding="utf-8"))
     rows = [_run_row(r) for r in meta["runs"]]
@@ -116,7 +138,7 @@ def build() -> None:
     md.append("Dibangkitkan otomatis oleh `src/wbc/export_experiment_log.py` dari `experiments/runs_metadata.yaml` "
               "dan arsip run di `experiments/runs/`. Tabel mentah: [`experiment_log.csv`](experiment_log.csv). "
               "Alasan pemilihan parameter P dan t: [`PARAMETER_SELECTION.md`](PARAMETER_SELECTION.md).\n")
-    md.append("Semua eksperimen disertakan, termasuk yang dibatalkan beserta alasannya.\n")
+    md.append("Mencakup tiga eksperimen penelitian: baseline, ML-RUS (undersampling), dan RFS (oversampling).\n")
 
     md.append("## 1. Ringkasan run\n")
     md.append("| ID | Status | Model | Sampling | Citra train | Epoch (terbaik/jalan) | Waktu training | Val mAP50-95 | Seed |")
@@ -125,7 +147,7 @@ def build() -> None:
         md.append(f"| {r['id']} | {r['status']} | {r['model'].split(' (')[0]} | {r['sampling']} | {r['train_images']} | "
                   f"{r['best_epoch']}/{r['epochs_run']} | {_fmt_time(r['train_time_s'])} | {r['val_mAP50_95']:.4f} | {r['seed']} |")
     md.append("\nMetrik val diambil pada epoch terbaik (fitness Ultralytics = 0,1·mAP50 + 0,9·mAP50-95) untuk 8 kelas "
-              "(5 WBC + Artifact, Unknown, Others). Run L1/L2 memakai dataset lama sehingga **tidak sebanding** dengan Exp A-C.\n")
+              "(5 WBC + Artifact, Unknown, Others).\n")
 
     final = [r for r in rows if "test_mAP50_95_8cls" in r]
     md.append("## 2. Hasil test set (662 citra, notebook 04)\n")
@@ -136,9 +158,11 @@ def build() -> None:
                   f"{r['test_minority_mAP50_95']:.4f} | {r['test_macro_F1_5wbc']:.4f} | {r['test_minority_F1']:.4f} | "
                   f"{r['test_total_FP']} | {r['test_mean_MAE_5cls']:.4f} |")
     md.append("\nConf=0,25, IoU pencocokan=0,5, NMS IoU=0,5 (dikunci, tanpa tuning pada test). "
-              "Minority = Monocyte, Basophil, Eosinophil. Detail per kelas dan uji statistik: `outputs/eval_test/` dan notebook 04.\n")
+              "Minority = Monocyte, Basophil, Eosinophil. Detail per kelas: `outputs/eval_test/`.\n")
 
-    md.append("## 3. Lingkungan dan seed\n")
+    md.extend(_significance_section())
+
+    md.append("## 4. Lingkungan dan seed\n")
     md.append("| Komponen | Nilai |\n|---|---|")
     for k, v in env["hardware"].items():
         md.append(f"| {k} | {v} |")
@@ -151,7 +175,7 @@ def build() -> None:
         md.append(f"| {k} | {v} |")
     md.append("")
 
-    md.append("## 4. Detail run\n")
+    md.append("## 5. Detail run\n")
     for r, m in zip(rows, meta["runs"]):
         md.append(f"### {r['id']} · `{m['nama']}` ({r['status']})\n")
         md.append(f"- **Tujuan:** {m['tujuan']}")
@@ -175,13 +199,13 @@ def build() -> None:
             md.append(f"- **Alasan dibatalkan:** {r['alasan_dibatalkan']}")
         md.append(f"- **Artefak:** [`runs/{r['folder']}/`](runs/{r['folder']}/) (args.yaml, results.csv, kurva, confusion matrix)\n")
 
-    md.append("## 5. Eksperimen dan audit data\n")
+    md.append("## 6. Eksperimen dan audit data\n")
     md.append("| ID | Eksperimen | Notebook | Hasil | Status |\n|---|---|---|---|---|")
     for a in meta["audits"]:
         md.append(f"| {a['id']} | {a['nama']} | `{a['notebook']}` | {a['hasil']} | {a.get('status', 'dipakai')} |")
     md.append("")
 
-    md.append("## 6. Cara memperbarui\n")
+    md.append("## 7. Cara memperbarui\n")
     md.append("1. Tambahkan folder run baru di `experiments/runs/<nama>/` (salin `args.yaml`, `results.csv`, gambar kurva).")
     md.append("2. Tambahkan entri pada `experiments/runs_metadata.yaml`.")
     md.append("3. Jalankan `python src/wbc/export_experiment_log.py`.\n")
