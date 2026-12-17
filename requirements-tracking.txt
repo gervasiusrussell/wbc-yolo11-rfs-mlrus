@@ -1,0 +1,4 @@
+# Opsional: hanya untuk menampilkan log eksperimen di MLflow (lihat README).
+mlflow==3.18.2
+pandas
+PyYAML

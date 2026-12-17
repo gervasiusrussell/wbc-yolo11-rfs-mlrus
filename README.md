@@ -130,6 +130,27 @@ Semua seed tercatat di `src/wbc/config.py` dan `experiments/EXPERIMENT_LOG.md`. 
 python src/wbc/export_experiment_log.py
 ```
 
+### Uji signifikansi
+
+```bash
+python src/wbc/uji_signifikansi.py        # inferensi 3 bobot pada test set + Wilcoxon/Holm dan bootstrap
+python src/wbc/export_experiment_log.py   # masukkan hasilnya ke EXPERIMENT_LOG.md
+```
+
+Perlu dataset hasil notebook 01 (`WBC_DATASET_DIR`). Tidak ada training. Hasil ditulis ke `outputs/eval_test/lapis4_*.csv`.
+
+### Tampilan MLflow
+
+Training dijalankan tanpa tool tracking. Run di MLflow adalah **impor setelah training** dari `results.csv`, `args.yaml`, dan CSV evaluasi; tidak ada training ulang dan tidak ada angka baru. Disarankan memakai virtual environment terpisah.
+
+```bash
+pip install -r requirements-tracking.txt
+python src/wbc/import_to_mlflow.py                     # cukup sekali
+mlflow ui --backend-store-uri sqlite:///mlflow.db      # buka http://127.0.0.1:5000
+```
+
+Di UI, pilih experiment `wbc-yolo11-rfs-mlrus`, centang ketiga run, lalu **Compare**. Di Windows, jika muncul galat encoding, jalankan `set PYTHONUTF8=1` lebih dulu.
+
 ## Aplikasi demo
 
 ```bash

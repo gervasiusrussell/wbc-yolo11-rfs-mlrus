@@ -105,10 +105,11 @@ def _fmt_time(seconds: float) -> str:
 
 
 def _significance_section() -> list[str]:
-    """Uji signifikansi pada test set (hasil notebook 04 lapis 4)."""
+    """Uji signifikansi pada test set (keluaran src/wbc/uji_signifikansi.py)."""
     w = pd.read_csv(EVAL_DIR / "lapis4_wilcoxon_holm.csv")
     b = pd.read_csv(EVAL_DIR / "lapis4_bootstrap_macro_f1.csv")
     md = ["## 3. Uji signifikansi (test set, n = 662 citra)\n",
+          "Dihitung oleh `src/wbc/uji_signifikansi.py`.\n",
           "Wilcoxon signed-rank berpasangan pada galat per citra (FP + FN), dikoreksi Holm-Bonferroni (3 perbandingan), alpha = 0,05.\n",
           "| Perbandingan | Rata-rata galat 1 | Rata-rata galat 2 | Citra yang berbeda | p mentah | p Holm | Signifikan |",
           "|---|---|---|---|---|---|---|"]
@@ -139,6 +140,8 @@ def build() -> None:
               "dan arsip run di `experiments/runs/`. Tabel mentah: [`experiment_log.csv`](experiment_log.csv). "
               "Alasan pemilihan parameter P dan t: [`PARAMETER_SELECTION.md`](PARAMETER_SELECTION.md).\n")
     md.append("Mencakup tiga eksperimen penelitian: baseline, ML-RUS (undersampling), dan RFS (oversampling).\n")
+    md.append("Run juga dapat dilihat di MLflow lewat `src/wbc/import_to_mlflow.py` (impor setelah training dari "
+              "`results.csv` dan `args.yaml`, bukan logging saat training; cara pakai di README).\n")
 
     md.append("## 1. Ringkasan run\n")
     md.append("| ID | Status | Model | Sampling | Citra train | Epoch (terbaik/jalan) | Waktu training | Val mAP50-95 | Seed |")

@@ -30,5 +30,10 @@ runs/*
 *.onnx
 !models/*.pt
 
+# MLflow (dibuat ulang lewat src/wbc/import_to_mlflow.py; berisi path absolut)
+mlflow.db
+mlartifacts/
+mlruns/
+
 # Arsip
 *.zip

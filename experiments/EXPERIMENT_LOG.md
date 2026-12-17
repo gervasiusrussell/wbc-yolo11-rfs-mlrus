@@ -4,6 +4,8 @@ Dibangkitkan otomatis oleh `src/wbc/export_experiment_log.py` dari `experiments/
 
 Mencakup tiga eksperimen penelitian: baseline, ML-RUS (undersampling), dan RFS (oversampling).
 
+Run juga dapat dilihat di MLflow lewat `src/wbc/import_to_mlflow.py` (impor setelah training dari `results.csv` dan `args.yaml`, bukan logging saat training; cara pakai di README).
+
 ## 1. Ringkasan run
 
 | ID | Status | Model | Sampling | Citra train | Epoch (terbaik/jalan) | Waktu training | Val mAP50-95 | Seed |
@@ -25,6 +27,8 @@ Metrik val diambil pada epoch terbaik (fitness Ultralytics = 0,1·mAP50 + 0,9·m
 Conf=0,25, IoU pencocokan=0,5, NMS IoU=0,5 (dikunci, tanpa tuning pada test). Minority = Monocyte, Basophil, Eosinophil. Detail per kelas: `outputs/eval_test/`.
 
 ## 3. Uji signifikansi (test set, n = 662 citra)
+
+Dihitung oleh `src/wbc/uji_signifikansi.py`.
 
 Wilcoxon signed-rank berpasangan pada galat per citra (FP + FN), dikoreksi Holm-Bonferroni (3 perbandingan), alpha = 0,05.
 
