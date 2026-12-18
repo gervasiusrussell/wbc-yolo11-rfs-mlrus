@@ -1,0 +1,7 @@
+kelompok,perbandingan,galat_1,galat_2,n_berbeda,p_mentah,p,signifikan
+Mayoritas (Neutrophil + Lymphocyte),Baseline vs ML-RUS,0.0468,0.0483,17,0.8610,0.8610,Tidak
+Mayoritas (Neutrophil + Lymphocyte),Baseline vs RFS,0.0468,0.0363,14,0.1343,0.4878,Tidak
+Mayoritas (Neutrophil + Lymphocyte),ML-RUS vs RFS,0.0483,0.0363,17,0.1219,0.4878,Tidak
+Minoritas (Monocyte + Basophil + Eosinophil),Baseline vs ML-RUS,0.0453,0.0619,23,0.0424,0.2119,Tidak
+Minoritas (Monocyte + Basophil + Eosinophil),Baseline vs RFS,0.0453,0.0393,17,0.3711,0.7422,Tidak
+Minoritas (Monocyte + Basophil + Eosinophil),ML-RUS vs RFS,0.0619,0.0393,28,0.0154,0.0924,Tidak

@@ -1,0 +1,4 @@
+selisih,delta_rata,kred_bawah,kred_atas,p_lebih_dari_0,p_lebih_baik,p_setara,p_lebih_buruk
+ML-RUS - Baseline,-0.0218,-0.0490,0.0041,0.0488,0.0092,0.1769,0.8139
+RFS - Baseline,0.0139,-0.0101,0.0378,0.8821,0.6342,0.3403,0.0255
+RFS - ML-RUS,0.0357,0.0057,0.0657,0.9883,0.9543,0.0440,0.0018

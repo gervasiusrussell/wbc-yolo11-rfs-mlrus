@@ -19,6 +19,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 if load_dotenv is not None:
     load_dotenv(REPO_ROOT / ".env")
+elif (REPO_ROOT / ".env").is_file():  # pembaca .env sederhana bila python-dotenv tidak terpasang
+    for _line in (REPO_ROOT / ".env").read_text(encoding="utf-8").splitlines():
+        _key, _sep, _val = _line.partition("=")
+        if _sep and not _key.strip().startswith("#"):
+            os.environ.setdefault(_key.strip(), _val.strip().strip("\"'"))
 
 
 def _path(env_name: str, default: Path) -> Path:

@@ -1,0 +1,79 @@
+[
+ {
+  "kode": "F01",
+  "skenario": "Membuka aplikasi",
+  "diharapkan": "Judul dan pengunggah berkas tampil",
+  "hasil": "Judul dan pengunggah tampil",
+  "lulus": true
+ },
+ {
+  "kode": "F02",
+  "skenario": "Mengunggah berkas bukan citra (.txt)",
+  "diharapkan": "Berkas ditolak",
+  "hasil": "Berkas ditolak, tombol prediksi tidak muncul",
+  "lulus": true
+ },
+ {
+  "kode": "F03",
+  "skenario": "Mengunggah citra JPG",
+  "diharapkan": "Pratinjau dan tombol prediksi tampil",
+  "hasil": "Pratinjau dan tombol tampil",
+  "lulus": true
+ },
+ {
+  "kode": "F04",
+  "skenario": "Menjalankan prediksi",
+  "diharapkan": "Kotak deteksi, potongan sel, dan hitungan yang sama tampil",
+  "hasil": "4 leukosit; form dan potongan sel sama",
+  "lulus": true
+ },
+ {
+  "kode": "F05",
+  "skenario": "Menaikkan confidence ke 1,00 lalu memperbarui prediksi",
+  "diharapkan": "Form koreksi mengikuti hasil prediksi baru",
+  "hasil": "Potongan sel: 0; angka di form: 4",
+  "lulus": false
+ },
+ {
+  "kode": "F06",
+  "skenario": "Mengoreksi jumlah sel lalu menyimpan",
+  "diharapkan": "Nilai tersimpan sama dengan nilai koreksi",
+  "hasil": "Neutrofil model 1, dikoreksi 2, tersimpan 2",
+  "lulus": true
+ },
+ {
+  "kode": "F07",
+  "skenario": "Akumulasi dua citra",
+  "diharapkan": "Total sama dengan jumlah kedua citra",
+  "hasil": "Total tampil 5, jumlah dua citra 5",
+  "lulus": true
+ },
+ {
+  "kode": "F08",
+  "skenario": "Mengunduh laporan CSV",
+  "diharapkan": "Berkas CSV berisi lima jenis leukosit",
+  "hasil": "CSV berisi 5 baris jenis sel",
+  "lulus": true
+ },
+ {
+  "kode": "F09",
+  "skenario": "Membuka halaman riwayat",
+  "diharapkan": "Dua sampel tersimpan tampil",
+  "hasil": "2 sampel tampil",
+  "lulus": true
+ },
+ {
+  "kode": "F10",
+  "skenario": "Mengatur ulang akumulasi",
+  "diharapkan": "Riwayat kosong",
+  "hasil": "Riwayat kosong",
+  "lulus": true
+ },
+ {
+  "kode": "F11",
+  "skenario": "Memproses citra PNG tanpa leukosit",
+  "diharapkan": "Peringatan bahwa tidak ada sel terdeteksi",
+  "hasil": "Peringatan tampil",
+  "lulus": true
+ }
+]
