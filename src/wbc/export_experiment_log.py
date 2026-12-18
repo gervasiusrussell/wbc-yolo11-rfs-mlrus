@@ -41,8 +41,8 @@ def _run_row(meta: dict) -> dict:
     df.columns = [c.strip() for c in df.columns]
     args = yaml.safe_load((run_dir / "args.yaml").read_text(encoding="utf-8"))
 
-    fitness = 0.1 * df["metrics/mAP50(B)"] + 0.9 * df["metrics/mAP50-95(B)"]
-    best = int(fitness.idxmax())
+    # Ultralytics 8.4.220: fitness = mAP50-95 saja (bobot [P, R, mAP50, mAP50-95] = [0, 0, 0, 1])
+    best = int(df["metrics/mAP50-95(B)"].idxmax())
     segs = _time_segments(df["time"])
     epochs_run = int(df["epoch"].iloc[-1])
     patience = int(args.get("patience") or 0)
@@ -149,7 +149,7 @@ def build() -> None:
     for r in rows:
         md.append(f"| {r['id']} | {r['status']} | {r['model'].split(' (')[0]} | {r['sampling']} | {r['train_images']} | "
                   f"{r['best_epoch']}/{r['epochs_run']} | {_fmt_time(r['train_time_s'])} | {r['val_mAP50_95']:.4f} | {r['seed']} |")
-    md.append("\nMetrik val diambil pada epoch terbaik (fitness Ultralytics = 0,1·mAP50 + 0,9·mAP50-95) untuk 8 kelas "
+    md.append("\nMetrik val diambil pada epoch terbaik (kriteria Ultralytics 8.4.220: mAP50-95 tertinggi) untuk 8 kelas "
               "(5 WBC + Artifact, Unknown, Others).\n")
 
     final = [r for r in rows if "test_mAP50_95_8cls" in r]

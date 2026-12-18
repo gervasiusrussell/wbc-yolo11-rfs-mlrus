@@ -36,6 +36,11 @@ if 'aggregate_counts' not in st.session_state:
 if 'temp_output' not in st.session_state:
     st.session_state['temp_output'] = None
 
+# Nomor prediksi: dinaikkan tiap inferensi agar kolom form koreksi dibuat ulang dan
+# menampilkan hasil terbaru (key tetap membuat Streamlit mempertahankan angka lama).
+if 'run_id' not in st.session_state:
+    st.session_state['run_id'] = 0
+
 # 4. Pengaturan Sidebar (Menu Samping)
 st.sidebar.title("Navigasi & Parameter")
 page = st.sidebar.radio("Pilih Halaman:", ["Deteksi Sel", "Riwayat Pemrosesan"])
@@ -116,6 +121,7 @@ if page == "Deteksi Sel":
                     })
 
                 # Menyimpan ke penampung sementara
+                st.session_state['run_id'] += 1
                 st.session_state['temp_output'] = {
                     'filename': uploaded_file.name,
                     'img_visual': img_with_boxes,
@@ -148,7 +154,7 @@ if page == "Deteksi Sel":
             
             # Form Koreksi Hasil Deteksi Manual
             st.markdown("### ✏️ Form Koreksi Hasil Deteksi")
-            st.info("Nilai di bawah ini merupakan hasil deteksi otomatis model. Anda dapat menyesuaikannya secara manual sebelum disimpan ke rekam medis.")
+            st.info("Nilai di bawah ini merupakan hasil deteksi otomatis model. Anda dapat menyesuaikannya secara manual sebelum disimpan ke riwayat sesi ini.")
             
             edited_counts = {}
             col_edit = st.columns(5)
@@ -159,7 +165,7 @@ if page == "Deteksi Sel":
                         min_value=0, 
                         value=original_count, 
                         step=1, 
-                        key=f"input_{cell_name}"
+                        key=f"input_{cell_name}_{st.session_state['run_id']}"
                     )
             
             col_save1, col_save2 = st.columns([1, 3])
@@ -270,7 +276,7 @@ if page == "Deteksi Sel":
 # 7. Halaman Riwayat Pemrosesan
 elif page == "Riwayat Pemrosesan":
     st.title("Riwayat Analisis Citra Resmi")
-    st.write("Daftar sampel yang telah divalidasi dan dikonfirmasi masuk ke rekam medis.")
+    st.write("Daftar sampel yang sudah dikonfirmasi pada sesi ini. Riwayat hilang saat halaman ditutup atau dimuat ulang.")
 
     if len(st.session_state['history']) == 0:
         st.info("Belum ada rekam data sampel yang berhasil dikonfirmasi dalam sesi ini.")

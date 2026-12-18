@@ -31,8 +31,8 @@
   "kode": "F05",
   "skenario": "Menaikkan confidence ke 1,00 lalu memperbarui prediksi",
   "diharapkan": "Form koreksi mengikuti hasil prediksi baru",
-  "hasil": "Potongan sel: 0; angka di form: 4",
-  "lulus": false
+  "hasil": "Potongan sel: 0; angka di form: 0",
+  "lulus": true
  },
  {
   "kode": "F06",

@@ -14,7 +14,7 @@ Run juga dapat dilihat di MLflow lewat `src/wbc/import_to_mlflow.py` (impor sete
 | Exp B | final | yolo11m.pt | ML-RUS | 3404 | 57/77 | 4 j 04 m | 0.7212 | 0 |
 | Exp C | final | yolo11m.pt | RFS | 4538 citra unik (5.361 baris manifest) | 64/84 | 6 j 29 m | 0.7442 | 0 |
 
-Metrik val diambil pada epoch terbaik (fitness Ultralytics = 0,1·mAP50 + 0,9·mAP50-95) untuk 8 kelas (5 WBC + Artifact, Unknown, Others).
+Metrik val diambil pada epoch terbaik (kriteria Ultralytics 8.4.220: mAP50-95 tertinggi) untuk 8 kelas (5 WBC + Artifact, Unknown, Others).
 
 ## 2. Hasil test set (662 citra, notebook 04)
 
