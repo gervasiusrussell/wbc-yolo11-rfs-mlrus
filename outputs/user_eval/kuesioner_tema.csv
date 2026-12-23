@@ -1,0 +1,8 @@
+kode,tema,responden
+UI,"Tampilan dan pengalaman pengguna (desain, warna, ukuran huruf, visualisasi)",6
+INT,Interpretasi hasil: nilai rujukan dan penjelasan untuk pembelajaran,3
+FITUR,"Fitur tambahan (sumber rujukan, laporan cetak, tampilan jumlah sel)",3
+GEN,"Citra di luar data penelitian: resolusi, perbesaran, atau dataset lain",3
+DISC,Penegasan bahwa aplikasi bukan alat diagnosis,1
+SCOPE,"Perluasan ke bidang lain (patologi anatomi, histologi)",1
+KINERJA,Penayangan situs dan latensi,1

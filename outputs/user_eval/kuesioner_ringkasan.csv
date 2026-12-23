@@ -1,0 +1,6 @@
+grup,label,n,skor_rata_rata,sd,kategori,setuju_semua_butir_pct,cronbach_alpha
+semua,Semua responden,30,4.43,0.34,sangat baik,95.2,0.66
+kelompok,Kesehatan,19,4.4,0.39,sangat baik,94.0,
+kelompok,Non-medis,11,4.49,0.26,sangat baik,97.4,
+uji_coba,Hanya video demo,14,4.36,0.31,sangat baik,95.9,
+uji_coba,Mencoba langsung,16,4.5,0.37,sangat baik,94.6,

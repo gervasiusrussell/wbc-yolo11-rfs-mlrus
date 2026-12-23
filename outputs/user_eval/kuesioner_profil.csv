@@ -1,0 +1,17 @@
+variabel,kategori,n,persen
+kelompok,Kesehatan,19,63.3
+kelompok,Non-medis,11,36.7
+peran,"Mahasiswa/lulusan kedokteran, biomedis, atau ilmu kesehatan",17,56.7
+peran,Mahasiswa/lulusan non-medis,9,30.0
+peran,Dokter/tenaga medis,2,6.7
+peran,Computer Science,1,3.3
+peran,Mahasiswa kimia (biokimia dan biomedis),1,3.3
+pengalaman_lab,Tidak ada pengalaman di laboratorium medik,12,40.0
+pengalaman_lab,<1 tahun,9,30.0
+pengalaman_lab,1–3 tahun,8,26.7
+pengalaman_lab,4–5 tahun,1,3.3
+pengalaman_hitung_jenis,Pernah (pelatihan/praktikum),18,60.0
+pengalaman_hitung_jenis,Belum pernah,9,30.0
+pengalaman_hitung_jenis,Hanya teori,3,10.0
+uji_coba,Mencoba langsung,16,53.3
+uji_coba,Hanya video demo,14,46.7
